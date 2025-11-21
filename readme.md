@@ -5,6 +5,15 @@ http://localhost/Movies-REST/api/movies?orderBy=puntaje
 GetAll Obtener todos. Verbo GET
 http://localhost/Movies-REST/api/movies
 
+Hay Query Params para pordenar por campo, por asc y desc o ambos
+
+Ej: http://localhost/Movies-REST/api/movies?orderBy=puntaje&order=desc
+
+http://localhost/Movies-REST/api/movies?order=desc
+
+http://localhost/Movies-REST/api/movies?orderBy=duracion&order=asc
+
+
 Obtener uno es especifico (por ID). Verbo GET
 http://localhost/Movies-REST/api/movies/:id
 

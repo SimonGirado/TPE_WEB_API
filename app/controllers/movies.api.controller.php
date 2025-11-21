@@ -10,15 +10,21 @@ class moviesApiController{
 
     public function getAll($request, $response){
 
-        $orderBy = false;
-        if(isset($request->query->orderBy) && $request->query->orderBy != ""){
-            $orderBy = $request->query->orderBy;
-        }
-
-        $movies = $this->model->getAll($orderBy);
-        
-        return $response->json($movies,200);
+    $orderBy = false;
+    if(isset($request->query->orderBy) && $request->query->orderBy != ""){
+        $orderBy = $request->query->orderBy;
     }
+
+    $order = false;
+    if(isset($request->query->order) && $request->query->order != ""){
+        $order = strtolower($request->query->order) == 'desc' ? 'DESC' : 'ASC';
+    }
+
+    $movies = $this->model->getAll($orderBy, $order);
+    
+    return $response->json($movies,200);
+}
+
 
     public function get($request, $response){
 

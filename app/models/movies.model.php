@@ -15,27 +15,42 @@ class MoviesModel{
         return $query->fetch(PDO::FETCH_OBJ);
     }
 
-function getAll($orderBy = false) {
+function getAll($orderBy = false, $order = false) {
     $sql = 'SELECT id, titulo, sinopsis, duracion, id_genero, puntaje_promedio FROM peliculas';
-    
+
+    // Si no pasaron un campo pero SI un orden, usamos id por defecto
+    if(!$orderBy && $order){
+        $orderBy = 'id';
+    }
+
     if($orderBy){
+        $sql .= ' ORDER BY ';
+
         switch($orderBy){
             case 'titulo':
-                $sql .= ' ORDER BY titulo';
+                $sql .= 'titulo';
                 break;
             case 'puntaje':
-                $sql .= ' ORDER BY puntaje_promedio';
+                $sql .= 'puntaje_promedio';
                 break;
             case 'duracion':
-                $sql .= ' ORDER BY duracion';
+                $sql .= 'duracion';
                 break;
+            default:
+                $sql .= 'id'; // fallback seguro
+        }
+
+        // Si especificaron orden lo agregamos (por defecto ASC)
+        if($order){
+            $sql .= " $order";
         }
     }
-    
+
     $query = $this->db->prepare($sql);
     $query->execute();
     return $query->fetchAll(PDO::FETCH_OBJ);
 }
+
 
 
     function insertMovie($titulo, $sinopsis, $duracion, $genero, $puntaje, $img = null){
