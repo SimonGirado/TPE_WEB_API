@@ -1,0 +1,2 @@
+Los items de la tabla deben poder elegir si se quiere que se devuelvan de manera descendente o ascendente
+Haria un array en el que vengan los params, asi puedo leer que param quiero poner, y si no los tiene pongo uno por defecto
